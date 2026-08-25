@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 text-center mb-5">
+        <h1 class="display-4">Welcome to Statistical Analysis Platform</h1>
+        <p class="lead">Professional tools for data analysis and visualization</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card analysis-card">
+            <div class="card-header">
+                ANOVA Analysis
+            </div>
+            <div class="card-body">
+                <p class="card-text">Compare means across multiple groups using Analysis of Variance.</p>
+                <ul>
+                    <li>One-way ANOVA</li>
+                    <li>Group comparisons</li>
+                    <li>Post-hoc tests</li>
+                </ul>
+                <a href="/anova" class="btn btn-primary">Start ANOVA</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card analysis-card">
+            <div class="card-header">
+                T-Test
+            </div>
+            <div class="card-body">
+                <p class="card-text">Compare means between two independent groups.</p>
+                <ul>
+                    <li>Independent samples</li>
+                    <li>Equal variances check</li>
+                    <li>Effect size calculation</li>
+                </ul>
+                <a href="/ttest" class="btn btn-primary">Start T-Test</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card analysis-card">
+            <div class="card-header">
+                Correlation
+            </div>
+            <div class="card-body">
+                <p class="card-text">Analyze relationships between continuous variables.</p>
+                <ul>
+                    <li>Pearson correlation</li>
+                    <li>Scatter plots</li>
+                    <li>Regression lines</li>
+                </ul>
+                <a href="/correlation" class="btn btn-primary">Start Correlation</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">How to Use</h5>
+                <ol>
+                    <li>Select the type of analysis from the menu above</li>
+                    <li>Enter your data in the provided fields</li>
+                    <li>Click "Analyze" to see results and visualizations</li>
+                    <li>Interpret the statistical findings</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2>ANOVA Analysis</h2>
+        <p class="lead">Compare means across multiple groups</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Data Input</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div id="groups-container">
+                        <div class="mb-3">
+                            <label class="form-label">Group 1</label>
+                            <input type="text" name="group1" class="form-control"
+                                   placeholder="e.g., 1, 2, 3, 4, 5" value="1, 2, 3, 4, 5">
+                            <div class="form-text">Enter numbers separated by commas</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Group 2</label>
+                            <input type="text" name="group2" class="form-control"
+                                   placeholder="e.g., 2, 3, 4, 5, 6" value="2, 3, 4, 5, 6">
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-3">
+                        <button type="button" class="btn btn-secondary" onclick="addGroup()">
+                            ➕ Add Group
+                        </button>
+                        <button type="button" class="btn btn-outline-danger" onclick="removeGroup()">
+                            ➖ Remove Group
+                        </button>
+                        <button type="submit" class="btn btn-success">
+                            📊 Analyze Data
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header bg-info text-white">
+                <h6 class="mb-0">About ANOVA</h6>
+            </div>
+            <div class="card-body">
+                <p><strong>Analysis of Variance (ANOVA)</strong> tests whether there are statistically significant differences between the means of three or more independent groups.</p>
+                <p><strong>Null Hypothesis:</strong> All group means are equal</p>
+                <p><strong>Interpretation:</strong> p-value < 0.05 indicates significant differences</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Example Data</h5>
+            </div>
+            <div class="card-body">
+                <p>Try this example to test the ANOVA:</p>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Group 1</th>
+                            <th>Group 2</th>
+                            <th>Group 3</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1, 2, 3, 4, 5</td>
+                            <td>2, 3, 4, 5, 6</td>
+                            <td>3, 4, 5, 6, 7</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="text-muted">Expected result: Significant differences (p < 0.05)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let groupCount = 2;
+
+function addGroup() {
+    groupCount++;
+    const container = document.getElementById('groups-container');
+    const newGroup = document.createElement('div');
+    newGroup.className = 'mb-3';
+    newGroup.innerHTML = `
+        <label class="form-label">Group ${groupCount}</label>
+        <input type="text" name="group${groupCount}" class="form-control"
+               placeholder="e.g., 3, 4, 5, 6, 7">
+    `;
+    container.appendChild(newGroup);
+}
+
+function removeGroup() {
+    if (groupCount > 2) {
+        const container = document.getElementById('groups-container');
+        container.removeChild(container.lastElementChild);
+        groupCount--;
+    }
+}
+</script>
+{% endblock %}
